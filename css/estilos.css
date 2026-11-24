@@ -1,0 +1,430 @@
+/* NodoFirme · estilos (glasmorfismo)
+   Colores del brief: azul marino #0B2545, verde azulado #13A89E, gris claro #F4F6F8 */
+
+:root {
+  --azul: #0B2545;
+  --verde: #13A89E;
+  --fondo: #F4F6F8;
+  --blanco: #ffffff;
+
+  --texto: rgba(255, 255, 255, .88);
+  --texto-suave: rgba(255, 255, 255, .72);
+
+  /* Vidrio: panel translúcido, borde de luz y desenfoque del fondo */
+  --vidrio: rgba(255, 255, 255, .08);
+  --vidrio-fuerte: rgba(255, 255, 255, .14);
+  --vidrio-borde: rgba(255, 255, 255, .2);
+  --desenfoque: blur(16px) saturate(140%);
+  --sombra-vidrio: 0 8px 32px rgba(0, 0, 0, .25);
+
+  --radio: 16px;
+  --ancho: 1080px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--azul);
+  min-height: 100vh;
+}
+
+/* Fondo detrás del vidrio: degradado de marca con luces verde azulado.
+   Es lo que los paneles desenfocan, así que el efecto depende de él. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 40rem at 85% 8%, rgba(19, 168, 158, .45), transparent 60%),
+    radial-gradient(50rem 40rem at 5% 45%, rgba(19, 168, 158, .22), transparent 60%),
+    radial-gradient(55rem 40rem at 90% 92%, rgba(56, 108, 190, .38), transparent 60%),
+    linear-gradient(160deg, #0B2545 0%, #081a33 100%);
+}
+
+img { max-width: 100%; }
+
+a { color: var(--blanco); text-decoration-color: var(--verde); text-underline-offset: 3px; }
+a:hover { color: var(--verde); }
+
+h1, h2, h3 { color: var(--blanco); line-height: 1.2; margin: 0 0 .6rem; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1rem; }
+
+.contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 1rem; }
+
+/* Cabecera y navegación */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: .75rem 0;
+}
+.cabecera .contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+/* Marca circular: anillo con punto central */
+.logo::before {
+  content: "";
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 2px solid var(--blanco);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--verde) 0 28%, transparent 30%);
+}
+.logo span { color: var(--verde); }
+.logo:hover { color: var(--blanco); }
+
+/* Navegación en píldora de vidrio */
+.nav ul {
+  display: flex;
+  gap: .25rem;
+  list-style: none;
+  margin: 0;
+  padding: .35rem;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 999px;
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+  box-shadow: var(--sombra-vidrio);
+}
+.nav a {
+  display: block;
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: .95rem;
+  transition: background .2s, color .2s;
+}
+.nav a:hover { color: var(--blanco); background: var(--vidrio-fuerte); }
+
+/* Botón hamburguesa: oculto en escritorio y sin JavaScript (se muestra en móvil con .js) */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 50%;
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+  box-shadow: var(--sombra-vidrio);
+  cursor: pointer;
+  transition: background .2s;
+}
+.menu-toggle:hover { background: var(--vidrio-fuerte); }
+.menu-toggle:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+
+/* Tres rayas con CSS: la del centro es el propio span; las otras dos, sus pseudoelementos */
+.menu-toggle-rayas,
+.menu-toggle-rayas::before,
+.menu-toggle-rayas::after {
+  display: block;
+  width: 1.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blanco);
+  transition: transform .25s, background .25s;
+}
+.menu-toggle-rayas { position: relative; }
+.menu-toggle-rayas::before,
+.menu-toggle-rayas::after { content: ""; position: absolute; left: 0; }
+.menu-toggle-rayas::before { top: -6px; }
+.menu-toggle-rayas::after { top: 6px; }
+/* Abierto: las rayas pasan a ser una X */
+.menu-toggle[aria-expanded="true"] .menu-toggle-rayas { background: transparent; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-rayas::before { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle-rayas::after { transform: translateY(-6px) rotate(-45deg); }
+
+@keyframes menu-despliegue {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Secciones */
+section { padding: 4rem 0; }
+.intro-seccion { max-width: 640px; color: var(--texto-suave); margin-bottom: 2rem; }
+
+/* Inicio: la propia sección es un panel de vidrio grande */
+.hero { padding: 4rem 0 5rem; }
+.hero .contenedor {
+  width: calc(100% - 2rem);
+  padding: 3rem 2rem;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 28px;
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+  box-shadow: var(--sombra-vidrio);
+}
+.hero p.lead { font-size: 1.2rem; max-width: 640px; color: var(--texto-suave); }
+.hero .para-quien { font-size: .95rem; color: var(--texto-suave); margin-top: 1.5rem; }
+.botones { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.5rem; }
+
+.boton {
+  display: inline-block;
+  background: var(--verde);
+  color: var(--azul);
+  font-weight: 700;
+  padding: .8rem 1.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 0;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(19, 168, 158, .35);
+  transition: background .2s, color .2s, transform .2s;
+}
+.boton:hover { background: var(--blanco); color: var(--azul); transform: translateY(-1px); }
+
+/* Tarjetas de vidrio */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.tarjeta {
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-top: 3px solid var(--verde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+  box-shadow: var(--sombra-vidrio);
+  transition: background .2s, transform .2s;
+}
+.tarjeta:hover { background: var(--vidrio-fuerte); transform: translateY(-3px); }
+.tarjeta h3 { margin-bottom: .8rem; }
+.tarjeta dl { margin: 0; }
+.tarjeta dt {
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--verde);
+  margin-top: .9rem;
+}
+.tarjeta dd { margin: .15rem 0 0; }
+
+.como-trabajamos {
+  margin-top: 2.5rem;
+  max-width: 720px;
+  padding: 1.5rem;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--radio);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+}
+.como-trabajamos p { margin-bottom: 0; }
+
+/* Equipo */
+.persona { text-align: center; }
+.avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: var(--vidrio-fuerte);
+  border: 2px solid var(--verde);
+  color: var(--blanco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.perfil { color: var(--texto-suave); font-size: .95rem; margin-bottom: .8rem; }
+
+/* Contacto */
+.contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+form {
+  padding: 1.5rem;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--radio);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+  box-shadow: var(--sombra-vidrio);
+}
+form label { display: block; font-weight: 600; margin-bottom: .3rem; }
+form .campo { margin-bottom: 1rem; }
+form input, form textarea {
+  width: 100%;
+  padding: .7rem .9rem;
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--blanco);
+  background: rgba(255, 255, 255, .08);
+}
+form input:focus, form textarea:focus {
+  outline: 2px solid var(--verde);
+  border-color: var(--verde);
+  background: rgba(255, 255, 255, .14);
+}
+form fieldset.paso { border: 0; margin: 0; padding: 0; min-width: 0; }
+form .opcional { font-weight: 400; color: var(--texto-suave); }
+form .error { margin: .4rem 0 0; font-size: .95rem; color: #ffc9a8; }
+form .error:empty { display: none; }
+form [aria-invalid="true"] { border-color: #ffc9a8; }
+form [hidden] { display: none !important; }
+form .acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+.boton.boton-secundario {
+  background: var(--vidrio);
+  color: var(--blanco);
+  border: 1px solid var(--vidrio-borde);
+  box-shadow: none;
+}
+.boton.boton-secundario:hover { background: var(--vidrio-fuerte); color: var(--blanco); }
+
+/* Modo por pasos: solo se activa si el JS añade .form-pasos; sin JS se ve el formulario completo */
+form .progreso, form .paso-nav { display: none; }
+form.form-pasos .progreso { display: block; margin-bottom: 1.25rem; }
+form.form-pasos .paso-nav { display: inline-block; }
+.progreso-texto { margin: 0 0 .5rem; font-size: .9rem; color: var(--texto-suave); }
+.progreso-barra { height: 4px; border-radius: 999px; background: var(--vidrio-borde); overflow: hidden; }
+.progreso-relleno {
+  display: block;
+  height: 100%;
+  width: 20%;
+  background: var(--verde);
+  border-radius: 999px;
+  transition: width .35s ease;
+}
+form.form-pasos .paso.entra-adelante { animation: paso-adelante .35s ease both; }
+form.form-pasos .paso.entra-atras { animation: paso-atras .35s ease both; }
+@keyframes paso-adelante { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes paso-atras { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+.datos-contacto { list-style: none; padding: 0; margin: 0; }
+.datos-contacto li { margin-bottom: .6rem; }
+
+/* Marcador de dato pendiente: visible a propósito */
+.pendiente {
+  background: #fff3cd;
+  color: #6b4e00;
+  padding: 0 .35rem;
+  border-radius: 4px;
+  font-style: italic;
+}
+
+/* Ficha de persona: el contenido va en un panel de vidrio */
+.ficha { padding: 3rem 0 4rem; }
+.ficha-cuerpo {
+  width: calc(100% - 2rem);
+  max-width: 720px;
+  padding: 2rem;
+  background: var(--vidrio);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: 28px;
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+  box-shadow: var(--sombra-vidrio);
+}
+.ficha .avatar { margin: 0 0 1rem; width: 6rem; height: 6rem; font-size: 2.4rem; }
+.ficha .volver { display: inline-block; margin-bottom: 1.5rem; }
+.ficha h2 { margin-top: 2rem; font-size: 1.3rem; }
+.ficha-lista { margin: 0 0 1rem; padding-left: 1.2rem; }
+.ficha-lista li { margin-bottom: .8rem; }
+.ficha-lista strong { color: var(--blanco); }
+.ficha h3 { margin-top: 1.2rem; font-size: 1.1rem; }
+
+/* Pie */
+.pie {
+  margin-top: 2rem;
+  padding: 2rem 0;
+  font-size: .95rem;
+  background: var(--vidrio);
+  border-top: 1px solid var(--vidrio-borde);
+  -webkit-backdrop-filter: var(--desenfoque);
+  backdrop-filter: var(--desenfoque);
+}
+.pie a { color: var(--verde); }
+.pie a:hover { color: var(--blanco); }
+
+/* Navegadores sin backdrop-filter: paneles más opacos para mantener la lectura */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --vidrio: rgba(11, 37, 69, .85); --vidrio-fuerte: rgba(19, 60, 100, .92); }
+}
+
+/* Móvil */
+@media (max-width: 760px) {
+  .cabecera .contenedor { flex-direction: column; align-items: flex-start; }
+  .nav ul { flex-wrap: wrap; border-radius: 22px; }
+  .nav a { padding: .35rem .7rem; }
+
+  /* Menú hamburguesa: solo si hay JavaScript (clase .js en <html>); sin él, el menú queda visible como arriba */
+  .js .cabecera .contenedor {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+  }
+  .js .menu-toggle { display: inline-flex; }
+  .js .nav {
+    position: absolute;
+    top: 100%;
+    left: 1rem;
+    right: 1rem;
+    margin-top: .5rem;
+  }
+  .js .nav:not(.abierto) { display: none; }
+  .js .nav ul {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: .15rem;
+    padding: .5rem;
+    background: rgba(11, 37, 69, .72);
+    animation: menu-despliegue .2s ease-out;
+  }
+  .js .nav a { padding: .7rem 1rem; font-size: 1rem; }
+  .js { scroll-padding-top: 6rem; }
+  .rejilla, .contacto-grid { grid-template-columns: 1fr; }
+  section { padding: 3rem 0; }
+  .hero { padding: 2rem 0 3rem; }
+  .hero .contenedor { padding: 2rem 1.25rem; border-radius: 22px; }
+  .ficha-cuerpo { padding: 1.5rem 1.25rem; border-radius: 22px; }
+  html { scroll-padding-top: 9rem; }
+}
+
+/* Menú: movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .js .nav ul { animation: none; }
+  .menu-toggle, .menu-toggle-rayas, .menu-toggle-rayas::before, .menu-toggle-rayas::after { transition: none; }
+}
+
+/* Formulario por pasos: movimiento reducido y pantallas pequeñas */
+@media (prefers-reduced-motion: reduce) {
+  form.form-pasos .paso.entra-adelante, form.form-pasos .paso.entra-atras { animation: none; }
+  .progreso-relleno { transition: none; }
+}
+@media (max-width: 480px) {
+  form.form-pasos .acciones .boton { flex: 1 1 auto; text-align: center; }
+}
