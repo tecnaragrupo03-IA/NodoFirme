@@ -34,18 +34,36 @@ body {
   min-height: 100vh;
 }
 
-/* Fondo detrás del vidrio: degradado de marca con luces verde azulado.
-   Es lo que los paneles desenfocan, así que el efecto depende de él. */
+/* Fondo detrás del vidrio. Capa inferior: degradado de marca con luces verde azulado
+   (se ve si no hay JavaScript o el vídeo no carga). Encima, el vídeo de la ciudad nocturna
+   (js/fondo.js) y, sobre él, un velo azul marino que mantiene el texto legible. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
+    linear-gradient(180deg, rgba(11, 37, 69, .45) 0%, rgba(11, 37, 69, .62) 100%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
     radial-gradient(60rem 40rem at 85% 8%, rgba(19, 168, 158, .45), transparent 60%),
     radial-gradient(50rem 40rem at 5% 45%, rgba(19, 168, 158, .22), transparent 60%),
     radial-gradient(55rem 40rem at 90% 92%, rgba(56, 108, 190, .38), transparent 60%),
     linear-gradient(160deg, #0B2545 0%, #081a33 100%);
+}
+.fondo-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
 }
 
 img { max-width: 100%; }
@@ -74,26 +92,10 @@ p { margin: 0 0 1rem; }
   justify-content: space-between;
   gap: 1rem;
 }
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: .6rem;
-  color: var(--blanco);
-  font-weight: 700;
-  font-size: 1.3rem;
-  text-decoration: none;
-}
-/* Marca circular: anillo con punto central */
-.logo::before {
-  content: "";
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 2px solid var(--blanco);
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--verde) 0 28%, transparent 30%);
-}
-.logo span { color: var(--verde); }
-.logo:hover { color: var(--blanco); }
+/* Logo de NodoFirme: versión horizontal para fondo oscuro (img/nodofirme-logo-cabecera.svg) */
+.logo { display: inline-flex; flex: none; }
+.logo img { display: block; height: 2.75rem; width: auto; }
+@media (max-width: 380px) { .logo img { height: 2.25rem; } }
 
 /* Navegación en píldora de vidrio */
 .nav ul {
@@ -326,15 +328,6 @@ form.form-pasos .paso.entra-atras { animation: paso-atras .35s ease both; }
 @keyframes paso-atras { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
 .datos-contacto { list-style: none; padding: 0; margin: 0; }
 .datos-contacto li { margin-bottom: .6rem; }
-
-/* Marcador de dato pendiente: visible a propósito */
-.pendiente {
-  background: #fff3cd;
-  color: #6b4e00;
-  padding: 0 .35rem;
-  border-radius: 4px;
-  font-style: italic;
-}
 
 /* Ficha de persona: el contenido va en un panel de vidrio */
 .ficha { padding: 3rem 0 4rem; }
